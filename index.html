@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="apple-touch-icon" href="https://augustineiacopelli.github.io/appaday/icons/215.png">
+<meta name="apple-mobile-web-app-title" content="Winter Light">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="https://augustineiacopelli.github.io/appaday/manifests/215.webmanifest">
+<script src="https://augustineiacopelli.github.io/appaday/save.js" defer></script>
+<title>Winter Light | AppADay 215</title>
+<meta name="description" content="Track the shortest days. See your exact daylight, how fast it is returning after the winter solstice, your brightest light window, an outdoor light habit, and how mood and energy move with it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1024; --bg3:#0f1630; --surface:#151e3a; --surface2:#1e2a4d; --line:#2c3a62;
+  --text:#eef2fb; --muted:#a9b4d0; --accent:#D14D72; --accent-text:#f284a2; --gold:#f2b84b; --ice:#8fd3f4; --ok:#3fb68b;
+  --radius:18px;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;color:var(--text);font-family:var(--sans);line-height:1.5;
+  background:radial-gradient(120% 60% at 50% -10%,#26336a 0%,var(--bg) 62%) fixed,var(--bg)}
+a{color:var(--accent-text)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 1rem}
+header.top{position:sticky;top:0;z-index:20;background:rgba(11,16,36,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:.75rem;min-height:60px;padding-top:env(safe-area-inset-top)}
+.brand{display:flex;align-items:center;gap:.6rem;flex:1;min-width:0}
+.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(140deg,#e8668a,#a93458);display:grid;place-items:center;flex:none}
+.brand h1{font-size:1.35rem;font-weight:800;letter-spacing:-.01em}
+.brand small{display:block;color:var(--muted);font-size:.78rem}
+.back{color:var(--muted);text-decoration:none;font-size:.85rem;min-height:44px;display:inline-flex;align-items:center;padding:0 .4rem}
+.back:hover{color:var(--text)}
+.icon-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--accent)}
+main{flex:1;padding:1rem 0 2rem}
+.locbar{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.4rem .4rem .4rem .9rem;margin-bottom:1rem}
+.locbar .pl{flex:1;min-width:0;font-weight:700}
+.locbar .pl small{display:block;color:var(--muted);font-weight:500;font-size:.78rem}
+.locpanel{background:var(--surface);border:1px solid var(--accent);border-radius:14px;padding:1rem;margin-bottom:1rem}
+.locpanel h2{font-size:1.1rem;margin-bottom:.4rem}
+.grid{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+.col{display:grid;gap:1rem;min-width:0;align-content:start}
+@media (min-width:860px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;min-width:0}
+.card h2{font-size:1.15rem;font-weight:800;margin-bottom:.7rem}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,11vw,4rem);line-height:.95;letter-spacing:-.02em;color:var(--gold)}
+.lbl{color:var(--muted);font-size:.85rem}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.9rem}
+.fact{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:.5rem .6rem}
+.fact b{display:block;font-family:var(--display);font-size:1.05rem}
+.fact span{color:var(--muted);font-size:.78rem}
+.delta{margin:.7rem 0 0;font-weight:600}
+.delta.up{color:var(--gold)}
+.note{color:var(--muted);font-size:.85rem;margin:.6rem 0 0}
+.hl{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--gold);margin:0 0 .2rem}
+.chart{width:100%;height:auto;display:block;margin-top:.7rem}
+.chart text{fill:var(--muted);font-family:var(--sans);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem .9rem;color:var(--muted);font-size:.8rem;margin-top:.4rem}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+.btn{min-height:44px;padding:.5rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--surface2);font-weight:700}
+.btn:hover{border-color:var(--accent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{background:#5a1a26;border-color:#e0465a;color:#fff}
+.btn.sm{min-height:44px;padding:.3rem .8rem;font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.zip-row{display:flex;gap:.5rem;align-items:center;margin-top:.6rem}
+.zip-row label{font-size:.85rem;color:var(--muted);flex:none}
+.zip-row input,.field input[type=text],.field input[type=number],.field input[type=time],.field select,textarea{min-height:44px;background:var(--bg3);border:1px solid var(--line);border-radius:10px;padding:.4rem .6rem;font-size:1rem;color:var(--text)}
+.zip-row input{flex:1 1 6em;min-width:0;width:6em}
+textarea{width:100%;min-height:70px;resize:vertical}
+.msg{font-size:.88rem;margin-top:.5rem;color:var(--ice);min-height:1.3em}
+.msg:empty{display:none}
+.msg.bad{color:#ff9aa8}
+.bar{height:14px;background:var(--bg3);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:.6rem 0}
+.bar>div{height:100%;background:linear-gradient(90deg,#d79a2c,var(--gold));border-radius:999px;width:0}
+.bar.met>div{background:linear-gradient(90deg,#2f9f77,var(--ok))}
+.prog{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.prog b{font-family:var(--display);font-size:1.6rem}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-top:.7rem}
+.timer{background:var(--bg3);border:1px solid var(--line);border-radius:14px;padding:.7rem .8rem;margin-top:.8rem}
+.timer.done{border-color:var(--gold);box-shadow:0 0 0 2px rgba(242,184,75,.35)}
+.timer h3{font-size:.95rem;margin-bottom:.4rem}
+.clock{font-family:var(--display);font-weight:800;font-size:1.8rem;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;min-height:28px;padding:0 .7rem;border-radius:999px;background:rgba(242,184,75,.18);border:1px solid var(--gold);color:var(--gold);font-weight:700;font-size:.82rem}
+.streakrow{display:flex;align-items:center;gap:1rem;margin-top:.9rem;flex-wrap:wrap}
+.streakrow .n{font-family:var(--display);font-size:2.2rem;font-weight:800;color:var(--gold);line-height:1}
+.ring{width:150px;height:150px;flex:none}
+.ring text{fill:var(--muted);font-family:var(--sans);font-size:11px}
+.ring text.c{fill:var(--text);font-family:var(--display);font-size:20px;font-weight:800}
+.sl{margin-bottom:.9rem}
+.sl label{display:flex;justify-content:space-between;font-weight:700;margin-bottom:.2rem}
+.sl label span{color:var(--gold)}
+.sl input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
+.disc{border-top:1px solid var(--line);margin-top:.9rem;padding-top:.7rem;font-size:.85rem;color:var(--muted)}
+.hidden{display:none!important}
+footer{border-top:1px solid var(--line);padding:1.2rem 0 calc(1.2rem + env(safe-area-inset-bottom));color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.5rem 1rem;justify-content:space-between;align-items:center}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.modal-back{position:fixed;inset:0;z-index:70;background:rgba(4,6,12,.78);display:flex;align-items:flex-end;justify-content:center}
+.modal-back[hidden]{display:none}
+.modal{background:var(--surface);border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-width:600px;max-height:92dvh;overflow-y:auto;padding:1rem 1rem 1.5rem}
+@media (min-width:640px){.modal-back{align-items:center}.modal{border-radius:20px}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.modal section{border-top:1px solid var(--line);padding:.85rem 0}
+.modal h3{font-size:1rem;margin-bottom:.5rem}
+.field{margin-bottom:.7rem}
+.field>label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.04em}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem}
+.seg button{min-height:44px;padding:.4rem .9rem;border-radius:999px;border:1px solid var(--line);background:var(--bg3);font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.confirm-box{margin-top:.6rem;padding:.75rem;border:1px solid #e0465a;border-radius:12px;background:rgba(224,70,90,.1)}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+@media (max-width:480px){.brand small{display:none}.facts{grid-template-columns:1fr 1fr 1fr;gap:.35rem}.fact{padding:.45rem .45rem}.fact b{font-size:.95rem}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 21v-1"/><path d="M10 4V3"/><path d="M10 9a3 3 0 0 0 0 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6 1.5-3H22"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h1"/><path d="m20 10-1.5 2 1.5 2"/><path d="m3.64 18.36.7-.7"/><path d="m4.34 6.34-.7-.7"/></svg></div>
+      <div><h1>Winter Light</h1><small>Daylight, light habits, and mood</small></div>
+    </div>
+    <a class="back" href="https://augustineiacopelli.github.io/appaday/">AppADay</a>
+    <button class="icon-btn" id="gearBtn" type="button" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="locbar" id="locBar">
+      <div class="pl" id="locName"></div>
+      <button class="btn sm" id="locChange" type="button">Change</button>
+    </div>
+    <section class="locpanel" id="locPanel" aria-labelledby="lpTitle">
+      <h2 id="lpTitle">Where are you?</h2>
+      <p class="note" style="margin-top:0">Winter Light calculates the sun for your spot. Your location stays in this browser. Only a ZIP code is sent, to look up its coordinates.</p>
+      <div class="row"><button class="btn primary" id="lb-use" type="button">Use my location</button></div>
+      <form class="zip-row" id="lb-zipForm" novalidate>
+        <label for="lb-zip">or US ZIP</label>
+        <input id="lb-zip" type="text" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="67202">
+        <button class="btn" type="submit">Look up</button>
+      </form>
+      <p class="msg" id="lb-msg" aria-live="polite"></p>
+    </section>
+  </div>
+  <div class="wrap grid" id="cards">
+    <div class="col">
+      <section class="card" aria-labelledby="c1t">
+        <h2 id="c1t">Today's daylight</h2>
+        <div id="c1"></div>
+      </section>
+      <section class="card" aria-labelledby="c2t">
+        <h2 id="c2t">The solstice</h2>
+        <div id="c2"></div>
+      </section>
+      <section class="card" aria-labelledby="c3t">
+        <h2 id="c3t">Best light window</h2>
+        <div id="c3"></div>
+      </section>
+      <p class="note hidden" id="tzNote" style="margin:0 .2rem">Times shown in your device's time zone.</p>
+    </div>
+    <div class="col">
+      <section class="card" aria-labelledby="c4t">
+        <h2 id="c4t">Light goal</h2>
+        <div id="c4">
+          <div class="prog"><span><b id="outNow">0</b> <span class="lbl">of <span id="goalTxt">20</span> outdoor min today</span></span><span class="badge hidden" id="morningBadge">Morning light</span></div>
+          <div class="bar" id="goalBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Outdoor minutes toward goal"><div id="goalFill"></div></div>
+          <div class="timer" id="outTimer">
+            <h3>Outdoor timer</h3>
+            <div class="row"><span class="clock" id="outClock">0:00</span><button class="btn primary" id="outBtn" type="button">Start</button></div>
+            <p class="note hidden" id="sunDown">The sun is down now; this counts as outdoor time but not daylight.</p>
+          </div>
+          <div class="quick" role="group" aria-label="Add outdoor minutes">
+            <button class="btn" type="button" data-add="5">+5</button>
+            <button class="btn" type="button" data-add="10">+10</button>
+            <button class="btn" type="button" data-add="15">+15</button>
+            <button class="btn" type="button" id="undoBtn">Undo</button>
+          </div>
+          <p class="msg" id="logMsg" aria-live="polite"></p>
+          <div class="timer" id="boxTimer">
+            <h3>Light box timer <span class="lbl" id="boxInfo"></span></h3>
+            <div class="row"><span class="clock" id="boxClock">30:00</span><button class="btn" id="boxBtn" type="button">Start</button></div>
+            <p class="note" id="boxNote">Light box minutes are logged separately and do not count toward the outdoor goal.</p>
+          </div>
+          <div class="streakrow">
+            <div><div class="n" id="streakN">0</div><div class="lbl" id="streakL">day streak</div></div>
+            <svg class="ring" id="ring" viewBox="0 0 150 150" role="img" aria-label="This week"></svg>
+          </div>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="c5t">
+        <h2 id="c5t">Check-in</h2>
+        <div class="sl"><label for="moodIn">Mood <span id="moodW"></span></label><input id="moodIn" type="range" min="1" max="5" step="1" value="3"></div>
+        <div class="sl"><label for="enIn">Energy <span id="enW"></span></label><input id="enIn" type="range" min="1" max="5" step="1" value="3"></div>
+        <div class="field"><label for="noteIn" style="text-transform:none;letter-spacing:0">Note (optional)</label><textarea id="noteIn" maxlength="200" placeholder="Anything about today"></textarea></div>
+        <div class="row"><button class="btn primary" id="ciSave" type="button">Save for today</button><span class="msg" id="ciMsg" style="margin:0" aria-live="polite"></span></div>
+        <div id="c5chart"></div>
+        <p class="disc">Winter Light is not medical advice. If low mood lasts for weeks or affects daily life, talk with a doctor; seasonal depression is common and treatable. In a crisis in the US, call or text 988.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Winter Light, AppADay 215. Sun times by NOAA equations, good to about a minute.</span>
+    <a href="https://augustineiacopelli.github.io/appaday/">Back to the AppADay portfolio</a>
+  </div>
+</footer>
+
+<div class="modal-back" id="setBack" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="modal-head"><h2 id="setTitle">Settings</h2><button class="icon-btn" id="setClose" type="button" aria-label="Close settings">X</button></div>
+    <section>
+      <h3>Location</h3>
+      <p class="note" style="margin-top:0" id="st-cur"></p>
+      <div class="row"><button class="btn" id="st-use" type="button">Use my location</button><button class="btn" id="st-clear" type="button">Clear</button></div>
+      <form class="zip-row" id="st-zipForm" novalidate>
+        <label for="st-zip">ZIP</label>
+        <input id="st-zip" type="text" inputmode="numeric" maxlength="5" placeholder="67202">
+        <button class="btn" type="submit">Look up</button>
+      </form>
+      <p class="msg" id="st-msg" aria-live="polite"></p>
+    </section>
+    <section>
+      <h3>Light habit</h3>
+      <div class="field"><label for="goalIn">Outdoor goal, minutes a day (5 to 120)</label><input id="goalIn" type="number" inputmode="numeric" min="5" max="120"></div>
+      <div class="field"><label for="wakeIn">Wake time</label><input id="wakeIn" type="time"></div>
+      <div class="field"><label for="boxIn">Light box session, minutes (10 to 60)</label><input id="boxIn" type="number" inputmode="numeric" min="10" max="60"></div>
+      <p class="note">Ask a doctor before starting light therapy, especially if you have eye conditions or take light-sensitizing medication.</p>
+    </section>
+    <section>
+      <h3>Display</h3>
+      <div class="field"><label id="clkL">Clock format</label><div class="seg" role="group" aria-labelledby="clkL" id="clockSeg"><button type="button" data-v="12" aria-pressed="true">12 hour</button><button type="button" data-v="24" aria-pressed="false">24 hour</button></div></div>
+      <div class="field"><label id="thL">Sun height for the light window</label><div class="seg" role="group" aria-labelledby="thL" id="thSeg"><button type="button" data-v="10" aria-pressed="false">10 degrees</button><button type="button" data-v="15" aria-pressed="true">15 degrees</button><button type="button" data-v="20" aria-pressed="false">20 degrees</button></div></div>
+    </section>
+    <section>
+      <h3>Backup and restore</h3>
+      <div class="row">
+        <button class="btn" id="backupBtn" type="button">Download backup</button>
+        <label class="btn" for="restoreIn" style="display:inline-flex;align-items:center">Restore from file</label>
+        <input type="file" id="restoreIn" accept="application/json,.json" class="hidden">
+      </div>
+      <p class="msg" id="restoreMsg" aria-live="polite"></p>
+    </section>
+    <section>
+      <h3>Reset everything</h3>
+      <button class="btn danger" id="resetAll" type="button">Reset all data</button>
+      <div class="confirm-box hidden" id="resetConfirm">
+        <p style="margin:0 0 .5rem">This clears your location, settings, logs and check-ins. Continue?</p>
+        <div class="row"><button class="btn danger" id="resetYes" type="button">Yes, reset</button><button class="btn" id="resetNo" type="button">Cancel</button></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+/* CALC-START */
+var SUN = (function () {
+  'use strict';
+  var RAD = Math.PI / 180, DEG = 180 / Math.PI;
+  var DAY_MS = 86400000;
+  function julianDay(date) { return date.getTime() / DAY_MS + 2440587.5; }
+  function julianCentury(jd) { return (jd - 2451545) / 36525; }
+  function norm360(x) { x = x % 360; return x < 0 ? x + 360 : x; }
+
+  function solarParams(t) {
+    var T = julianCentury(julianDay(t));
+    var L0 = norm360(280.46646 + T * (36000.76983 + T * 0.0003032));
+    var M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+    var e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+    var Mr = M * RAD;
+    var C = Math.sin(Mr) * (1.914602 - T * (0.004817 + 0.000014 * T)) +
+      Math.sin(2 * Mr) * (0.019993 - 0.000101 * T) + Math.sin(3 * Mr) * 0.000289;
+    var trueLong = L0 + C;
+    var omega = 125.04 - 1934.136 * T;
+    var lambda = trueLong - 0.00569 - 0.00478 * Math.sin(omega * RAD);
+    var eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - T * 0.001813))) / 60) / 60;
+    var eps = eps0 + 0.00256 * Math.cos(omega * RAD);
+    var decl = Math.asin(Math.sin(eps * RAD) * Math.sin(lambda * RAD)) * DEG;
+    var y = Math.tan(eps * RAD / 2); y = y * y;
+    var L0r = L0 * RAD;
+    var eq = y * Math.sin(2 * L0r) - 2 * e * Math.sin(Mr) + 4 * e * y * Math.sin(Mr) * Math.cos(2 * L0r) -
+      0.5 * y * y * Math.sin(4 * L0r) - 1.25 * e * e * Math.sin(2 * Mr);
+    return { T: T, L0: L0, M: M, e: e, C: C, trueLong: trueLong, lambda: norm360(lambda), eps0: eps0, eps: eps, decl: decl, eqTime: 4 * eq * DEG };
+  }
+
+  function cosHA(lat, decl) {
+    return Math.cos(90.833 * RAD) / (Math.cos(lat * RAD) * Math.cos(decl * RAD)) - Math.tan(lat * RAD) * Math.tan(decl * RAD);
+  }
+
+  // dateLocalMidnight supplies the calendar day (Y/M/D from its local fields) at the place in question.
+  function dayTimes(dateLocalMidnight, lat, lon) {
+    var base = Date.UTC(dateLocalMidnight.getFullYear(), dateLocalMidnight.getMonth(), dateLocalMidnight.getDate());
+    var p = solarParams(new Date(base + (720 - 4 * lon) * 60000));
+    var noonMin = 720 - 4 * lon - p.eqTime;
+    p = solarParams(new Date(base + noonMin * 60000));
+    noonMin = 720 - 4 * lon - p.eqTime;
+    var noon = new Date(base + noonMin * 60000);
+    var c = cosHA(lat, p.decl);
+    if (c > 1) return { sunrise: null, sunset: null, noon: noon, daylightMin: 0, polar: 'night' };
+    if (c < -1) return { sunrise: null, sunset: null, noon: noon, daylightMin: 1440, polar: 'day' };
+    var ha = Math.acos(c) * DEG;
+    var riseMin = noonMin - 4 * ha, setMin = noonMin + 4 * ha;
+    var pr = solarParams(new Date(base + riseMin * 60000));
+    var cr = cosHA(lat, pr.decl);
+    if (cr >= -1 && cr <= 1) riseMin = 720 - 4 * lon - pr.eqTime - 4 * Math.acos(cr) * DEG;
+    var ps = solarParams(new Date(base + setMin * 60000));
+    var cs = cosHA(lat, ps.decl);
+    if (cs >= -1 && cs <= 1) setMin = 720 - 4 * lon - ps.eqTime + 4 * Math.acos(cs) * DEG;
+    return {
+      sunrise: new Date(base + riseMin * 60000), sunset: new Date(base + setMin * 60000), noon: noon,
+      daylightMin: setMin - riseMin, polar: null
+    };
+  }
+
+  function altitude(date, lat, lon) {
+    var p = solarParams(date);
+    var minUTC = (((date.getTime() % DAY_MS) + DAY_MS) % DAY_MS) / 60000;
+    var tst = minUTC + p.eqTime + 4 * lon;
+    var ha = ((tst / 4) % 360 + 360) % 360 - 180;
+    var s = Math.sin(lat * RAD) * Math.sin(p.decl * RAD) + Math.cos(lat * RAD) * Math.cos(p.decl * RAD) * Math.cos(ha * RAD);
+    return Math.asin(Math.max(-1, Math.min(1, s))) * DEG;
+  }
+
+  function lightWindow(dateLocalMidnight, lat, lon, threshold) {
+    if (threshold === undefined) threshold = 15;
+    var dt = dayTimes(dateLocalMidnight, lat, lon);
+    if (dt.polar === 'night') return null;
+    var noon = dt.noon.getTime(), STEP = 300000;
+    var peak = altitude(dt.noon, lat, lon);
+    if (peak < threshold) {
+      var s = noon - 90 * 60000, e = noon + 90 * 60000;
+      if (dt.sunrise && s < dt.sunrise.getTime()) s = dt.sunrise.getTime();
+      if (dt.sunset && e > dt.sunset.getTime()) e = dt.sunset.getTime();
+      return { start: new Date(s), end: new Date(e), peak: peak, lowSun: true };
+    }
+    function edge(dir) {
+      var prevT = noon, prevA = peak;
+      for (var i = 1; i <= 144; i++) {
+        var t = noon + dir * i * STEP, a = altitude(new Date(t), lat, lon);
+        if (a < threshold) {
+          var f = (prevA - threshold) / (prevA - a);
+          return prevT + dir * f * STEP;
+        }
+        prevT = t; prevA = a;
+      }
+      return noon + dir * 12 * 3600000;
+    }
+    return { start: new Date(edge(-1)), end: new Date(edge(1)), peak: peak, lowSun: false };
+  }
+
+  function yearCurve(year, lat, lon) {
+    var n = ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) ? 366 : 365, out = [];
+    for (var i = 0; i < n; i++) out.push(dayTimes(new Date(year, 0, 1 + i), lat, lon).daylightMin);
+    return out;
+  }
+
+  // Season instants in UTC: hardcoded for 2025 to 2030 (checked against PyEphem), computed by bisection otherwise.
+  function U(s) { return new Date(s + ':00Z'); }
+  var TABLE = Object.freeze({
+    2025: { dec: U('2025-12-21T15:03') },
+    2026: { mar: U('2026-03-20T14:46'), jun: U('2026-06-21T08:25'), dec: U('2026-12-21T20:50') },
+    2027: { mar: U('2027-03-20T20:24'), jun: U('2027-06-21T14:11'), dec: U('2027-12-22T02:42') },
+    2028: { mar: U('2028-03-20T02:17'), jun: U('2028-06-20T20:02'), dec: U('2028-12-21T08:19') },
+    2029: { mar: U('2029-03-20T08:01'), jun: U('2029-06-21T01:48'), dec: U('2029-12-21T14:14') },
+    2030: { mar: U('2030-03-20T13:51'), jun: U('2030-06-21T07:31'), dec: U('2030-12-21T20:09') }
+  });
+  var TARGET = { mar: [0, 2, 20], jun: [90, 5, 21], sep: [180, 8, 22], dec: [270, 11, 21] };
+  function computeEvent(year, name) {
+    var tg = TARGET[name];
+    var lo = Date.UTC(year, tg[1], tg[2]) - 4 * DAY_MS, hi = lo + 8 * DAY_MS;
+    function diff(t) { return ((solarParams(new Date(t)).lambda - tg[0] + 540) % 360) - 180; }
+    for (var i = 0; i < 45; i++) {
+      var mid = (lo + hi) / 2;
+      if (diff(mid) < 0) lo = mid; else hi = mid;
+    }
+    return new Date((lo + hi) / 2);
+  }
+  function seasonEvent(year, name) {
+    var row = TABLE[year];
+    if (row && row[name]) return row[name];
+    return computeEvent(year, name);
+  }
+
+  function dayKeyDate(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+
+  function solsticeInfo(now, lat) {
+    var south = typeof lat === 'number' && lat < 0;
+    var darkName = south ? 'jun' : 'dec', eqName = south ? 'sep' : 'mar', otherName = south ? 'dec' : 'jun';
+    var y = now.getUTCFullYear(), i;
+    var darks = [], eqs = [], others = [];
+    for (i = y - 1; i <= y + 1; i++) { darks.push(seasonEvent(i, darkName)); eqs.push(seasonEvent(i, eqName)); others.push(seasonEvent(i, otherName)); }
+    var prevDark = null, nextDark = null;
+    darks.forEach(function (d) {
+      if (d <= now) prevDark = d; else if (!nextDark) nextDark = d;
+    });
+    var nextEq = null, otherSol = null;
+    eqs.forEach(function (d) { if (!nextEq && d > now) nextEq = d; });
+    others.forEach(function (d) { if (!otherSol && prevDark && d > prevDark) otherSol = d; });
+    var untilMs = nextDark - now;
+    var res = {
+      darkName: darkName, prevDark: prevDark, nextDark: nextDark, nextEquinox: nextEq, otherSolstice: otherSol,
+      daysToEquinox: nextEq ? Math.ceil((nextEq - now) / DAY_MS) : null
+    };
+    if (untilMs <= 60 * DAY_MS || !prevDark || now >= otherSol) {
+      res.mode = 'countdown';
+      res.days = Math.floor(untilMs / DAY_MS);
+      res.hours = Math.floor((untilMs - res.days * DAY_MS) / 3600000);
+    } else {
+      res.mode = 'gained';
+    }
+    return res;
+  }
+
+  // Minutes of daylight gained since the shortest day, from dayTimes at a location.
+  function gainedSince(info, now, lat, lon) {
+    var d0 = new Date(info.prevDark.getUTCFullYear(), info.prevDark.getUTCMonth(), info.prevDark.getUTCDate());
+    return dayTimes(dayKeyDate(now), lat, lon).daylightMin - dayTimes(d0, lat, lon).daylightMin;
+  }
+
+  return Object.freeze({
+    julianDay: julianDay, julianCentury: julianCentury, solarParams: solarParams, dayTimes: dayTimes,
+    altitude: altitude, lightWindow: lightWindow, yearCurve: yearCurve, solsticeInfo: solsticeInfo,
+    gainedSince: gainedSince, seasonEvent: seasonEvent, computeEvent: computeEvent
+  });
+})();
+
+var LIGHT = (function () {
+  'use strict';
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dateKey(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseKey(k) { var p = String(k).split('-'); return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])); }
+  function addDays(key, n) { var d = parseKey(key); d.setDate(d.getDate() + n); return dateKey(d); }
+  function dayTotals(logs, kind) {
+    var t = {};
+    (logs || []).forEach(function (l) {
+      if (l && l.kind === (kind || 'out') && typeof l.d === 'string' && isFinite(l.min)) t[l.d] = (t[l.d] || 0) + Number(l.min);
+    });
+    return t;
+  }
+  function streak(logs, goalMin, today) {
+    var t = dayTotals(logs, 'out');
+    var k = today;
+    if (!((t[k] || 0) >= goalMin)) k = addDays(today, -1);
+    var n = 0;
+    while ((t[k] || 0) >= goalMin && n < 4000) { n++; k = addDays(k, -1); }
+    return n;
+  }
+  function weekStart(today) {
+    var d = parseKey(today), dow = (d.getDay() + 6) % 7; // Monday = 0
+    return addDays(today, -dow);
+  }
+  function weekRing(logs, goalMin, today) {
+    var t = dayTotals(logs, 'out'), s = weekStart(today), out = [];
+    for (var i = 0; i < 7; i++) out.push(Math.min(1, (t[addDays(s, i)] || 0) / Math.max(1, goalMin)));
+    return out;
+  }
+  function toMin(hhmm) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(hhmm));
+    return m ? Number(m[1]) * 60 + Number(m[2]) : null;
+  }
+  function inMorningWindow(ts, wakeTime, hours) {
+    if (hours === undefined) hours = 3;
+    var w = toMin(wakeTime); if (w === null) return false;
+    var d = new Date(ts), m = d.getHours() * 60 + d.getMinutes();
+    return m >= w && m <= w + hours * 60;
+  }
+  function minutesBetween(a, b) { return (b - a) / 60000; }
+  return Object.freeze({
+    dateKey: dateKey, parseKey: parseKey, addDays: addDays, dayTotals: dayTotals, streak: streak,
+    weekRing: weekRing, weekStart: weekStart, inMorningWindow: inMorningWindow, minutesBetween: minutesBetween, toMin: toMin
+  });
+})();
+/* CALC-END */
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'appaday-215-winterlight';
+  var WORDS = ['Low', 'Meh', 'Okay', 'Good', 'Great'];
+  function defaults() {
+    return { version: 1, loc: null,
+      settings: { goal: 20, wake: '07:00', boxMin: 30, clock: '12', threshold: 15 },
+      logs: [], timer: null, checkins: {} };
+  }
+  function num(v, lo, hi, d) { v = Number(v); return isFinite(v) ? Math.max(lo, Math.min(hi, Math.round(v))) : d; }
+  function sanitize(raw) {
+    var s = defaults();
+    if (!raw || typeof raw !== 'object') return s;
+    var l = raw.loc;
+    if (l && typeof l === 'object' && isFinite(l.lat) && isFinite(l.lon) && Math.abs(l.lat) <= 90 && Math.abs(l.lon) <= 180) {
+      s.loc = { lat: Number(l.lat), lon: Number(l.lon), label: String(l.label || 'Your location').slice(0, 60),
+        source: l.source === 'zip' ? 'zip' : 'gps', zip: /^\d{5}$/.test(String(l.zip)) ? String(l.zip) : '' };
+    }
+    var st = raw.settings || {};
+    s.settings.goal = num(st.goal, 5, 120, 20);
+    s.settings.boxMin = num(st.boxMin, 10, 60, 30);
+    s.settings.wake = LIGHT.toMin(st.wake) !== null ? String(st.wake) : '07:00';
+    s.settings.clock = st.clock === '24' ? '24' : '12';
+    s.settings.threshold = [10, 15, 20].indexOf(Number(st.threshold)) >= 0 ? Number(st.threshold) : 15;
+    if (Array.isArray(raw.logs)) {
+      s.logs = raw.logs.filter(function (g) {
+        return g && typeof g === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(String(g.d)) && (g.kind === 'out' || g.kind === 'box') && isFinite(g.min) && Number(g.min) > 0;
+      }).map(function (g) { return { d: g.d, ts: isFinite(g.ts) ? Number(g.ts) : 0, kind: g.kind, min: Math.min(600, Number(g.min)) }; });
+      var cut = LIGHT.addDays(LIGHT.dateKey(new Date()), -400);
+      s.logs = s.logs.filter(function (g) { return g.d >= cut; });
+    }
+    var tm = raw.timer;
+    if (tm && (tm.kind === 'out' || tm.kind === 'box') && isFinite(tm.start)) s.timer = { kind: tm.kind, start: Number(tm.start) };
+    if (raw.checkins && typeof raw.checkins === 'object') {
+      Object.keys(raw.checkins).forEach(function (k) {
+        var c = raw.checkins[k];
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k) && c && typeof c === 'object') {
+          s.checkins[k] = { mood: num(c.mood, 1, 5, 3), energy: num(c.energy, 1, 5, 3), note: typeof c.note === 'string' ? c.note.slice(0, 200) : '' };
+        }
+      });
+    }
+    return s;
+  }
+  function load() { try { return sanitize(JSON.parse(localStorage.getItem(KEY))); } catch (e) { return defaults(); } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* storage unavailable */ } }
+
+  var S = load();
+  var $ = function (id) { return document.getElementById(id); };
+  var locOpen = false, boxDoneMsg = '';
+
+  // ---------- formatting ----------
+  function fmtTime(d) {
+    if (!d) return '--';
+    return d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: S.settings.clock !== '24' });
+  }
+  function fmtDur(min) {
+    min = Math.round(min);
+    return Math.floor(min / 60) + ' h ' + (min % 60) + ' m';
+  }
+  function fmtShort(min) {
+    min = Math.round(min);
+    if (min < 60) return min + ' m';
+    return Math.floor(min / 60) + ' h ' + (min % 60) + ' m';
+  }
+  function fmtDelta(sec) {
+    var sg = sec < 0 ? '-' : '+', a = Math.abs(Math.round(sec));
+    return sg + (a >= 60 ? Math.floor(a / 60) + ' m ' + (a % 60) + ' s' : a + ' s');
+  }
+  function fmtDate(d) { return d.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function fmtMD(d) { return d.toLocaleDateString([], { month: 'short', day: 'numeric' }); }
+  function mmss(sec) { sec = Math.max(0, Math.floor(sec)); var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (s < 10 ? '0' : '') + s; }
+  function todayKey() { return LIGHT.dateKey(new Date()); }
+  function todayDate() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function dayShift(n) { var d = todayDate(); d.setDate(d.getDate() + n); return d; }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+  function locText() {
+    if (!S.loc) return '';
+    return S.loc.source === 'gps' ? 'Your location (' + S.loc.lat.toFixed(2) + ', ' + S.loc.lon.toFixed(2) + ')' : S.loc.label;
+  }
+
+  // ---------- location ----------
+  var BLOCKED = 'Location is blocked for this site. Every AppADay app shares one address, so a block set in any of them applies here. Allow it in your browser\'s site settings, or enter a ZIP.';
+  var DEVICE = 'Your device could not find a location. Location services may be off. Turn them on, or enter a ZIP.';
+  var TIMEOUT = 'Location timed out. Try again or enter a ZIP.';
+  function msg(text, bad) {
+    ['lb-msg', 'st-msg'].forEach(function (id) { var m = $(id); m.textContent = text; m.className = 'msg' + (bad ? ' bad' : ''); });
+  }
+  function permState() {
+    return new Promise(function (resolve) {
+      try {
+        if (navigator.permissions && navigator.permissions.query) {
+          navigator.permissions.query({ name: 'geolocation' }).then(function (st) { resolve(st && st.state ? st.state : ''); }, function () { resolve(''); });
+          return;
+        }
+      } catch (e) { /* ignore */ }
+      resolve('');
+    });
+  }
+  function busy(on) { ['lb-use', 'st-use'].forEach(function (id) { $(id).disabled = on; $(id).textContent = on ? 'Locating...' : 'Use my location'; }); }
+  function setLoc(loc) {
+    S.loc = loc; locOpen = false; save(); msg('', false); busy(false);
+    $('lb-zip').value = ''; $('st-zip').value = '';
+    renderAll();
+  }
+  function useGps() {
+    msg('', false);
+    if (!window.isSecureContext || !navigator.geolocation) { msg('This browser cannot share a location here. Enter a ZIP.', true); return; }
+    busy(true);
+    permState().then(function (state) {
+      if (state === 'denied') { busy(false); msg(BLOCKED, true); return; }
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        setLoc({ lat: pos.coords.latitude, lon: pos.coords.longitude, label: 'Your location', source: 'gps', zip: '' });
+      }, function (err) {
+        busy(false);
+        var code = err && err.code;
+        if (code === 1) { msg(BLOCKED, true); return; }
+        if (code === 3) { msg(TIMEOUT, true); return; }
+        permState().then(function (st2) { msg(st2 === 'denied' ? BLOCKED : DEVICE, true); });
+      }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 3600000 });
+    });
+  }
+  function zipLookup(zip) {
+    msg('', false);
+    if (!/^\d{5}$/.test(zip)) { msg('Enter a 5 digit US ZIP code.', true); return; }
+    busy(true);
+    fetch('https://api.zippopotam.us/us/' + zip).then(function (r) {
+      if (r.status === 404) throw new Error('nf');
+      if (!r.ok) throw new Error('net');
+      return r.json();
+    }).then(function (j) {
+      var p = j && j.places && j.places[0];
+      var lat = p ? Number(p.latitude) : NaN, lon = p ? Number(p.longitude) : NaN;
+      if (!isFinite(lat) || !isFinite(lon)) throw new Error('nf');
+      setLoc({ lat: lat, lon: lon, label: String(p['place name'] || 'ZIP ' + zip) + (p['state abbreviation'] ? ', ' + p['state abbreviation'] : ''), source: 'zip', zip: zip });
+    }).catch(function (e) {
+      busy(false);
+      msg(e && e.message === 'nf' ? 'ZIP not found' : 'Could not look up that ZIP. Check your connection.', true);
+    });
+  }
+  $('lb-use').addEventListener('click', useGps);
+  $('st-use').addEventListener('click', useGps);
+  $('lb-zipForm').addEventListener('submit', function (e) { e.preventDefault(); zipLookup($('lb-zip').value.trim()); });
+  $('st-zipForm').addEventListener('submit', function (e) { e.preventDefault(); zipLookup($('st-zip').value.trim()); });
+  $('locChange').addEventListener('click', function () { locOpen = !locOpen; msg('', false); renderLoc(); });
+  $('st-clear').addEventListener('click', function () { S.loc = null; save(); msg('Location cleared.', false); renderAll(); renderSettingsLoc(); });
+
+  function renderLoc() {
+    var has = !!S.loc;
+    $('locBar').classList.toggle('hidden', !has);
+    $('locPanel').classList.toggle('hidden', has && !locOpen);
+    if (has) {
+      var n = $('locName'); n.textContent = '';
+      n.appendChild(document.createTextNode(locText()));
+    }
+    $('lpTitle').textContent = has ? 'Change location' : 'Where are you?';
+  }
+  function renderSettingsLoc() { $('st-cur').textContent = S.loc ? 'Now using ' + locText() + '.' : 'No location set.'; }
+
+  // ---------- cards 1 to 3 ----------
+  function needLoc(box) {
+    box.textContent = '';
+    box.appendChild(el('p', 'note', 'Choose a location above to see this.'));
+  }
+  function render1() {
+    var box = $('c1');
+    if (!S.loc) { needLoc(box); return; }
+    var lat = S.loc.lat, lon = S.loc.lon;
+    var t0 = SUN.dayTimes(todayDate(), lat, lon), y0 = SUN.dayTimes(dayShift(-1), lat, lon);
+    box.textContent = '';
+    if (t0.polar) {
+      box.appendChild(el('div', 'big', t0.polar === 'night' ? '0 h' : '24 h'));
+      box.appendChild(el('p', 'delta', t0.polar === 'night' ? 'Polar night: the sun stays below the horizon all day.' : 'Polar day: the sun stays above the horizon all day.'));
+      return;
+    }
+    box.appendChild(el('div', 'big', fmtDur(t0.daylightMin)));
+    box.appendChild(el('div', 'lbl', 'of daylight today'));
+    var facts = el('div', 'facts');
+    [['Sunrise', fmtTime(t0.sunrise)], ['Solar noon', fmtTime(t0.noon)], ['Sunset', fmtTime(t0.sunset)]].forEach(function (f) {
+      var d = el('div', 'fact'); d.appendChild(el('b', '', f[1])); d.appendChild(el('span', '', f[0])); facts.appendChild(d);
+    });
+    box.appendChild(facts);
+    if (!y0.polar) {
+      var sec = (t0.daylightMin - y0.daylightMin) * 60;
+      box.appendChild(el('p', 'delta' + (sec > 0 ? ' up' : ''), fmtDelta(sec) + ' compared with yesterday'));
+    }
+  }
+
+  function svgNS(tag, attrs) {
+    var e = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+    return e;
+  }
+  function yearChart(curve, year, lat, info) {
+    var W = 600, H = 190, L = 34, R = 10, T = 22, B = 22, pw = W - L - R, ph = H - T - B;
+    var mn = Math.min.apply(null, curve) / 60, mx = Math.max.apply(null, curve) / 60;
+    var lo = Math.max(0, Math.floor(mn) - 1), hi = Math.min(24, Math.ceil(mx) + 1);
+    if (hi - lo < 3) hi = Math.min(24, lo + 3);
+    function X(i) { return L + pw * i / (curve.length - 1); }
+    function Y(h) { return T + ph * (1 - (h - lo) / (hi - lo)); }
+    var svg = svgNS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'chart', role: 'img' });
+    var d = '', i;
+    for (i = 0; i < curve.length; i++) d += (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(curve[i] / 60).toFixed(1);
+    var step = (hi - lo) > 10 ? 4 : 2;
+    for (var h = Math.ceil(lo / step) * step; h <= hi; h += step) {
+      svg.appendChild(svgNS('line', { x1: L, x2: W - R, y1: Y(h), y2: Y(h), stroke: '#2c3a62', 'stroke-width': 1 }));
+      var tx = svgNS('text', { x: L - 5, y: Y(h) + 4, 'text-anchor': 'end' }); tx.textContent = h + 'h'; svg.appendChild(tx);
+    }
+    svg.appendChild(svgNS('path', { d: d + 'L' + X(curve.length - 1).toFixed(1) + ' ' + (T + ph) + 'L' + L + ' ' + (T + ph) + 'Z', fill: 'rgba(242,184,75,.28)' }));
+    svg.appendChild(svgNS('path', { d: d, fill: 'none', stroke: '#f2b84b', 'stroke-width': 2.2, 'stroke-linejoin': 'round' }));
+    ['Jan', 'Apr', 'Jul', 'Oct'].forEach(function (m, k) {
+      var idx = Math.round((Date.UTC(year, k * 3, 1) - Date.UTC(year, 0, 1)) / 86400000);
+      var t = svgNS('text', { x: X(idx), y: H - 6, 'text-anchor': 'start' }); t.textContent = m; svg.appendChild(t);
+    });
+    function idxOf(date) {
+      if (!date || date.getUTCFullYear() !== year) return -1;
+      return Math.round((Date.UTC(year, date.getUTCMonth(), date.getUTCDate()) - Date.UTC(year, 0, 1)) / 86400000);
+    }
+    var minIdx = curve.indexOf(Math.min.apply(null, curve));
+    var marks = [[minIdx, 'Shortest day', '#f284a2']];
+    var ei = idxOf(info.nextEquinox);
+    if (ei < 0 && info.nextEquinox) ei = -1;
+    if (ei >= 0) marks.push([ei, 'Equinox', '#8fd3f4']);
+    marks.forEach(function (m) {
+      var x = X(m[0]);
+      svg.appendChild(svgNS('line', { x1: x, x2: x, y1: T - 4, y2: T + ph, stroke: m[2], 'stroke-width': 1, 'stroke-dasharray': '3 3' }));
+      var t = svgNS('text', { x: x + (x > W - 90 ? -4 : 4), y: T - 8, 'text-anchor': x > W - 90 ? 'end' : 'start' }); t.textContent = m[1]; svg.appendChild(t);
+    });
+    var now = todayDate(), ti = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(year, 0, 1)) / 86400000);
+    if (ti >= 0 && ti < curve.length) {
+      svg.appendChild(svgNS('circle', { cx: X(ti), cy: Y(curve[ti] / 60), r: 5.5, fill: '#D14D72', stroke: '#fff', 'stroke-width': 1.5 }));
+    }
+    svg.setAttribute('aria-label', 'Daylight hours through ' + year + ', from ' + fmtDur(Math.min.apply(null, curve)) + ' on the shortest day to ' + fmtDur(Math.max.apply(null, curve)) + ' on the longest. Today is marked.');
+    return svg;
+  }
+  function render2() {
+    var box = $('c2');
+    if (!S.loc) { needLoc(box); return; }
+    var now = new Date(), lat = S.loc.lat, lon = S.loc.lon;
+    var info = SUN.solsticeInfo(now, lat);
+    box.textContent = '';
+    var year = now.getFullYear();
+    if (info.mode === 'countdown') {
+      box.appendChild(el('p', 'hl', info.days + ' days, ' + info.hours + ' hours'));
+      box.appendChild(el('div', 'lbl', 'until the shortest day, ' + fmtDate(info.nextDark)));
+    } else {
+      var g = SUN.gainedSince(info, now, lat, lon);
+      box.appendChild(el('p', 'hl', 'Daylight gained since the solstice: ' + (g >= 0 ? '+' : '') + Math.round(g) + ' min'));
+      box.appendChild(el('div', 'lbl', 'Next equinox: ' + fmtDate(info.nextEquinox) + ', ' + info.daysToEquinox + ' days.'));
+    }
+    if (info.mode === 'countdown' && info.nextEquinox) box.appendChild(el('p', 'note', 'Next equinox: ' + fmtDate(info.nextEquinox) + ', ' + info.daysToEquinox + ' days.'));
+    box.appendChild(yearChart(SUN.yearCurve(year, lat, lon), year, lat, info));
+    var lg = el('div', 'legend');
+    var a = el('span'); a.innerHTML = '<i style="background:#f2b84b"></i>Daylight hours'; var b = el('span'); b.innerHTML = '<i style="background:#D14D72"></i>Today'; lg.appendChild(a); lg.appendChild(b);
+    box.appendChild(lg);
+  }
+
+  function render3() {
+    var box = $('c3');
+    if (!S.loc) { needLoc(box); return; }
+    var lat = S.loc.lat, lon = S.loc.lon, th = S.settings.threshold, now = new Date();
+    var w = SUN.lightWindow(todayDate(), lat, lon, th);
+    box.textContent = '';
+    if (!w) { box.appendChild(el('p', 'delta', 'The sun stays below the horizon today, so there is no daylight window.')); return; }
+    box.appendChild(el('p', 'hl', fmtTime(w.start) + ' to ' + fmtTime(w.end)));
+    box.appendChild(el('div', 'lbl', 'Brightest stretch today: sun above ' + th + ' degrees.'));
+    var st;
+    if (now < w.start) st = 'Starts in ' + fmtShort((w.start - now) / 60000);
+    else if (now <= w.end) st = fmtShort((w.end - now) / 60000) + ' left';
+    else {
+      var tw = SUN.lightWindow(dayShift(1), lat, lon, th);
+      st = tw ? 'Done for today. Tomorrow\'s starts at ' + fmtTime(tw.start) + '.' : 'Done for today.';
+    }
+    box.appendChild(el('p', 'delta', st));
+    if (w.lowSun) box.appendChild(el('p', 'note', 'The sun stays low today; midday is your best bet.'));
+  }
+
+  function renderTZ() {
+    var show = false;
+    if (S.loc) {
+      var devOff = -new Date().getTimezoneOffset() / 60;
+      show = Math.abs(S.loc.lon / 15 - devOff) > 2;
+    }
+    $('tzNote').classList.toggle('hidden', !show);
+  }
+
+  // ---------- card 4: light goal, timers ----------
+  function trimLogs() {
+    var cut = LIGHT.addDays(todayKey(), -400);
+    S.logs = S.logs.filter(function (g) { return g.d >= cut; });
+  }
+  function addLog(kind, min, ts) {
+    S.logs.push({ d: LIGHT.dateKey(new Date(ts)), ts: ts, kind: kind, min: Math.max(1, Math.round(min)) });
+    trimLogs(); save();
+  }
+  function say(t) { $('logMsg').textContent = t; }
+  function outMinToday() { return LIGHT.dayTotals(S.logs, 'out')[todayKey()] || 0; }
+  function elapsedSec() { return S.timer ? Math.max(0, (Date.now() - S.timer.start) / 1000) : 0; }
+
+  function finishTimers() {
+    if (!S.timer) return;
+    var sec = elapsedSec();
+    if (S.timer.kind === 'out' && sec >= 240 * 60) {
+      addLog('out', 240, S.timer.start); S.timer = null; save(); say('Outdoor timer stopped at the 4 hour cap and logged 240 minutes.');
+    } else if (S.timer.kind === 'box' && sec >= S.settings.boxMin * 60) {
+      addLog('box', S.settings.boxMin, S.timer.start); S.timer = null; save();
+      boxDoneMsg = 'Session complete: ' + S.settings.boxMin + ' minutes of light box time logged.';
+    }
+  }
+  $('outBtn').addEventListener('click', function () {
+    if (S.timer && S.timer.kind === 'out') {
+      var m = Math.min(240, elapsedSec() / 60);
+      if (m < 0.5) { S.timer = null; save(); say('Timer stopped. Under 30 seconds, so nothing was logged.'); }
+      else { var st = S.timer.start; S.timer = null; addLog('out', m, st); say('Logged ' + Math.max(1, Math.round(m)) + ' outdoor minutes.'); }
+    } else if (!S.timer) { S.timer = { kind: 'out', start: Date.now() }; save(); say(''); }
+    renderGoal();
+  });
+  $('boxBtn').addEventListener('click', function () {
+    boxDoneMsg = '';
+    if (S.timer && S.timer.kind === 'box') {
+      var m = Math.min(S.settings.boxMin, elapsedSec() / 60);
+      if (m < 0.5) { S.timer = null; save(); say('Light box stopped. Under 30 seconds, so nothing was logged.'); }
+      else { var st = S.timer.start; S.timer = null; addLog('box', m, st); say('Logged ' + Math.max(1, Math.round(m)) + ' light box minutes.'); }
+    } else if (!S.timer) { S.timer = { kind: 'box', start: Date.now() }; save(); say(''); }
+    renderGoal();
+  });
+  document.querySelectorAll('[data-add]').forEach(function (b) {
+    b.addEventListener('click', function () { addLog('out', Number(b.dataset.add), Date.now()); say('Added ' + b.dataset.add + ' outdoor minutes.'); renderGoal(); });
+  });
+  $('undoBtn').addEventListener('click', function () {
+    if (!S.logs.length) { say('Nothing to undo.'); return; }
+    var last = S.logs.pop(); save();
+    say('Removed ' + last.min + ' ' + (last.kind === 'box' ? 'light box' : 'outdoor') + ' minutes.');
+    renderGoal();
+  });
+
+  function ringSvg(fr, todayIdx, metCount) {
+    var svg = $('ring'); svg.textContent = '';
+    var cx = 75, cy = 75, r = 52, span = 360 / 7, gap = 8, lab = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    function pt(a, rad) { var t = (a - 90) * Math.PI / 180; return [cx + rad * Math.cos(t), cy + rad * Math.sin(t)]; }
+    function arc(a0, a1) {
+      var p0 = pt(a0, r), p1 = pt(a1, r);
+      return 'M' + p0[0].toFixed(2) + ' ' + p0[1].toFixed(2) + 'A' + r + ' ' + r + ' 0 0 1 ' + p1[0].toFixed(2) + ' ' + p1[1].toFixed(2);
+    }
+    for (var i = 0; i < 7; i++) {
+      var a0 = i * span + gap / 2, a1 = (i + 1) * span - gap / 2;
+      svg.appendChild(svgNS('path', { d: arc(a0, a1), fill: 'none', stroke: '#2c3a62', 'stroke-width': 11, 'stroke-linecap': 'butt' }));
+      if (fr[i] > 0.001) svg.appendChild(svgNS('path', { d: arc(a0, a0 + (a1 - a0) * fr[i]), fill: 'none', stroke: fr[i] >= 1 ? '#3fb68b' : '#f2b84b', 'stroke-width': 11, 'stroke-linecap': 'butt' }));
+      var lp = pt((a0 + a1) / 2, r + 15);
+      var t = svgNS('text', { x: lp[0], y: lp[1] + 4, 'text-anchor': 'middle' }); t.textContent = lab[i];
+      if (i === todayIdx) { t.setAttribute('style', 'fill:#f2b84b;font-weight:800'); }
+      svg.appendChild(t);
+    }
+    var c = svgNS('text', { x: cx, y: cy + 7, 'text-anchor': 'middle', class: 'c' }); c.textContent = metCount + '/7'; svg.appendChild(c);
+    svg.setAttribute('aria-label', 'This week, Monday to Sunday: ' + metCount + ' of 7 days reached the goal.');
+  }
+
+  function renderGoal() {
+    var goal = S.settings.goal, key = todayKey();
+    var live = (S.timer && S.timer.kind === 'out') ? elapsedSec() / 60 : 0;
+    var tot = outMinToday() + live;
+    $('outNow').textContent = String(Math.floor(tot));
+    $('goalTxt').textContent = String(goal);
+    var pct = Math.min(100, Math.round(tot / goal * 100));
+    $('goalFill').style.width = pct + '%';
+    $('goalBar').classList.toggle('met', tot >= goal);
+    $('goalBar').setAttribute('aria-valuenow', String(pct));
+    var morning = S.logs.some(function (g) { return g.kind === 'out' && g.d === key && LIGHT.inMorningWindow(g.ts, S.settings.wake, 3); }) ||
+      (S.timer && S.timer.kind === 'out' && LIGHT.inMorningWindow(S.timer.start, S.settings.wake, 3) && LIGHT.dateKey(new Date(S.timer.start)) === key);
+    $('morningBadge').classList.toggle('hidden', !morning);
+    var outRun = !!(S.timer && S.timer.kind === 'out'), boxRun = !!(S.timer && S.timer.kind === 'box');
+    $('outBtn').textContent = outRun ? 'Stop' : 'Start';
+    $('outBtn').disabled = boxRun;
+    $('boxBtn').textContent = boxRun ? 'Stop' : 'Start';
+    $('boxBtn').disabled = outRun;
+    $('undoBtn').disabled = !S.logs.length;
+    $('boxInfo').textContent = '(' + S.settings.boxMin + ' min session)';
+    var boxLogged = LIGHT.dayTotals(S.logs, 'box')[key] || 0;
+    $('boxNote').textContent = boxDoneMsg || ('Light box minutes are logged separately and do not count toward the outdoor goal.' + (boxLogged ? ' Today: ' + Math.round(boxLogged) + ' min.' : ''));
+    $('boxTimer').classList.toggle('done', !!boxDoneMsg);
+    var st = LIGHT.streak(S.logs, goal, key);
+    $('streakN').textContent = String(st);
+    $('streakL').textContent = st === 1 ? 'day streak' : 'day streak';
+    var fr = LIGHT.weekRing(S.logs, goal, key);
+    var met = fr.filter(function (f) { return f >= 1; }).length;
+    var tIdx = (new Date().getDay() + 6) % 7;
+    // today's live minutes count in the ring through logs only; add live timer as visual partial
+    if (live > 0) fr[tIdx] = Math.min(1, tot / goal);
+    ringSvg(fr, tIdx, fr.filter(function (f) { return f >= 1; }).length);
+    renderTimerClocks();
+  }
+  function renderTimerClocks() {
+    var outRun = S.timer && S.timer.kind === 'out', boxRun = S.timer && S.timer.kind === 'box';
+    $('outClock').textContent = outRun ? mmss(elapsedSec()) : '0:00';
+    $('boxClock').textContent = boxRun ? mmss(S.settings.boxMin * 60 - elapsedSec()) : mmss(S.settings.boxMin * 60);
+    var down = false;
+    if (outRun && S.loc) down = SUN.altitude(new Date(), S.loc.lat, S.loc.lon) < -0.833;
+    $('sunDown').classList.toggle('hidden', !down);
+  }
+
+  // ---------- card 5: check-in ----------
+  function syncSliderWords() { $('moodW').textContent = WORDS[Number($('moodIn').value) - 1]; $('enW').textContent = WORDS[Number($('enIn').value) - 1]; }
+  $('moodIn').addEventListener('input', syncSliderWords);
+  $('enIn').addEventListener('input', syncSliderWords);
+  $('ciSave').addEventListener('click', function () {
+    S.checkins[todayKey()] = { mood: Number($('moodIn').value), energy: Number($('enIn').value), note: $('noteIn').value.slice(0, 200) };
+    save(); $('ciMsg').textContent = 'Saved for today.'; renderChart();
+  });
+  function loadToday() {
+    var c = S.checkins[todayKey()];
+    $('moodIn').value = c ? c.mood : 3; $('enIn').value = c ? c.energy : 3; $('noteIn').value = c ? c.note : '';
+    syncSliderWords();
+  }
+  function renderChart() {
+    var box = $('c5chart'); box.textContent = '';
+    var count = Object.keys(S.checkins).length;
+    if (count < 3) { box.appendChild(el('p', 'note', 'Save 3 check-ins and a chart will show how daylight, time outside, mood and energy move together.')); return; }
+    var days = [], i, k = todayKey();
+    for (i = 29; i >= 0; i--) days.push(LIGHT.addDays(k, -i));
+    var W = 600, H = 220, L = 34, R = 28, T = 10, B = 24, pw = W - L - R, ph = H - T - B;
+    var svg = svgNS('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'chart', role: 'img' });
+    function X(i) { return L + pw * (i + 0.5) / 30; }
+    var dl = days.map(function (d) { return S.loc ? SUN.dayTimes(LIGHT.parseKey(d), S.loc.lat, S.loc.lon).daylightMin / 60 : null; });
+    var dv = dl.filter(function (v) { return v !== null; });
+    var lo = 0, hi = 14;
+    if (dv.length) { hi = Math.min(24, Math.ceil(Math.max.apply(null, dv)) + 1); lo = Math.max(0, Math.floor(Math.min.apply(null, dv)) - 1); if (hi - lo < 3) hi = lo + 3; }
+    function YL(h) { return T + ph * (1 - (h - lo) / (hi - lo)); }
+    function YR(v) { return T + ph * (1 - (v - 1) / 4); }
+    for (i = 1; i <= 5; i++) {
+      svg.appendChild(svgNS('line', { x1: L, x2: W - R, y1: YR(i), y2: YR(i), stroke: '#2c3a62', 'stroke-width': 1 }));
+      var tr = svgNS('text', { x: W - R + 5, y: YR(i) + 4, 'text-anchor': 'start' }); tr.textContent = String(i); svg.appendChild(tr);
+    }
+    if (dv.length) {
+      var step = (hi - lo) > 8 ? 4 : 2;
+      for (var h = Math.ceil(lo / step) * step; h <= hi; h += step) {
+        var tl = svgNS('text', { x: L - 5, y: YL(h) + 4, 'text-anchor': 'end' }); tl.textContent = h + 'h'; svg.appendChild(tl);
+      }
+      var ad = '', first = -1, last = -1;
+      dl.forEach(function (v, j) { if (v !== null) { if (first < 0) first = j; last = j; ad += (ad ? 'L' : 'M') + X(j).toFixed(1) + ' ' + YL(v).toFixed(1); } });
+      svg.appendChild(svgNS('path', { d: ad + 'L' + X(last).toFixed(1) + ' ' + (T + ph) + 'L' + X(first).toFixed(1) + ' ' + (T + ph) + 'Z', fill: 'rgba(242,184,75,.30)', stroke: '#f2b84b', 'stroke-width': 1.5 }));
+    }
+    var out = LIGHT.dayTotals(S.logs, 'out'), maxOut = S.settings.goal;
+    days.forEach(function (d) { if ((out[d] || 0) > maxOut) maxOut = out[d]; });
+    days.forEach(function (d, j) {
+      var v = out[d] || 0; if (v <= 0) return;
+      var bh = ph * Math.min(1, v / maxOut) * 0.85;
+      svg.appendChild(svgNS('rect', { x: X(j) - 4, y: T + ph - bh, width: 8, height: bh, fill: '#3fb68b', opacity: 0.85 }));
+    });
+    function line(field, color) {
+      var d = '', pen = false;
+      days.forEach(function (dk, j) {
+        var c = S.checkins[dk];
+        if (!c) { pen = false; return; }
+        d += (pen ? 'L' : 'M') + X(j).toFixed(1) + ' ' + YR(c[field]).toFixed(1); pen = true;
+        svg.appendChild(svgNS('circle', { cx: X(j), cy: YR(c[field]), r: 3, fill: color }));
+      });
+      if (d) svg.insertBefore(svgNS('path', { d: d, fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linejoin': 'round' }), null);
+    }
+    line('mood', '#D14D72'); line('energy', '#8fd3f4');
+    [0, 10, 20, 29].forEach(function (j) {
+      var t = svgNS('text', { x: X(j), y: H - 6, 'text-anchor': j === 29 ? 'end' : 'start' }); t.textContent = fmtMD(LIGHT.parseKey(days[j])); svg.appendChild(t);
+    });
+    svg.setAttribute('aria-label', 'Last 30 days: daylight hours, outdoor minutes, and your mood and energy check-ins from 1 to 5.');
+    box.appendChild(svg);
+    var lg = el('div', 'legend');
+    lg.innerHTML = '<span><i style="background:#f2b84b"></i>Day length (left, hours)</span><span><i style="background:#3fb68b"></i>Outdoor minutes (tallest bar ' + Math.round(maxOut) + ')</span><span><i style="background:#D14D72"></i>Mood (right, 1 to 5)</span><span><i style="background:#8fd3f4"></i>Energy</span>';
+    box.appendChild(lg);
+  }
+
+  // ---------- settings ----------
+  var back = $('setBack'), lastFocus = null;
+  function syncSeg(id, val) { document.querySelectorAll('#' + id + ' button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === String(val))); }); }
+  function fillSettings() {
+    $('goalIn').value = S.settings.goal; $('wakeIn').value = S.settings.wake; $('boxIn').value = S.settings.boxMin;
+    syncSeg('clockSeg', S.settings.clock); syncSeg('thSeg', S.settings.threshold); renderSettingsLoc();
+  }
+  function openSettings() { lastFocus = document.activeElement; fillSettings(); $('restoreMsg').textContent = ''; $('resetConfirm').classList.add('hidden'); back.hidden = false; $('setClose').focus(); }
+  function closeSettings() { back.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  $('gearBtn').addEventListener('click', openSettings);
+  $('setClose').addEventListener('click', closeSettings);
+  back.addEventListener('click', function (e) { if (e.target === back) closeSettings(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !back.hidden) closeSettings(); });
+  function bindNum(id, field, lo, hi) {
+    $(id).addEventListener('change', function () { S.settings[field] = num(this.value, lo, hi, S.settings[field]); this.value = S.settings[field]; save(); renderAll(); });
+  }
+  bindNum('goalIn', 'goal', 5, 120); bindNum('boxIn', 'boxMin', 10, 60);
+  $('wakeIn').addEventListener('change', function () { if (LIGHT.toMin(this.value) !== null) { S.settings.wake = this.value; save(); renderAll(); } });
+  document.querySelectorAll('#clockSeg button').forEach(function (b) { b.addEventListener('click', function () { S.settings.clock = b.dataset.v; save(); syncSeg('clockSeg', b.dataset.v); renderAll(); }); });
+  document.querySelectorAll('#thSeg button').forEach(function (b) { b.addEventListener('click', function () { S.settings.threshold = Number(b.dataset.v); save(); syncSeg('thSeg', b.dataset.v); renderAll(); }); });
+
+  $('backupBtn').addEventListener('click', function () {
+    var blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'appaday-215-winterlight.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 500);
+  });
+  $('restoreIn').addEventListener('change', function () {
+    var f = this.files && this.files[0], m = $('restoreMsg');
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () {
+      var data; try { data = JSON.parse(r.result); } catch (e) { data = null; }
+      if (!data || typeof data !== 'object' || data.version !== 1 || !Array.isArray(data.logs)) {
+        m.textContent = 'That file is not a Winter Light backup (needs version 1 and a logs list).'; m.className = 'msg bad'; return;
+      }
+      S = sanitize(data); save(); locOpen = false; boxDoneMsg = '';
+      fillSettings(); renderAll(); loadToday();
+      m.textContent = 'Restored.'; m.className = 'msg';
+    };
+    r.readAsText(f); this.value = '';
+  });
+  $('resetAll').addEventListener('click', function () { $('resetConfirm').classList.toggle('hidden', false); $('resetYes').focus(); });
+  $('resetNo').addEventListener('click', function () { $('resetConfirm').classList.add('hidden'); });
+  $('resetYes').addEventListener('click', function () {
+    try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    S = defaults(); save(); locOpen = false; boxDoneMsg = '';
+    fillSettings(); renderAll(); loadToday(); say('');
+    $('resetConfirm').classList.add('hidden');
+    $('restoreMsg').textContent = 'All data reset.'; $('restoreMsg').className = 'msg';
+  });
+
+  // ---------- main ----------
+  function renderAll() {
+    finishTimers();
+    renderLoc(); render1(); render2(); render3(); renderTZ(); renderGoal(); renderChart();
+  }
+  var tickN = 0;
+  function tick() {
+    tickN++;
+    var had = !!S.timer;
+    finishTimers();
+    if (had && !S.timer) renderGoal(); else { renderTimerClocks(); if (S.timer && S.timer.kind === 'out') renderGoal(); }
+    if (tickN % 30 === 0) { render3(); }
+    if (tickN % 600 === 0) { render1(); render2(); }
+  }
+  renderAll(); loadToday();
+  setInterval(tick, 1000);
+})();
+</script>
+</body>
+</html>
